@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#121215"/>
+  <path d="M0 96H800M0 192H800M0 288H800M0 384H800M160 0V480M320 0V480M480 0V480M640 0V480" stroke="#1E1E24" stroke-width="1"/>
+  <rect x="64" y="88" width="190" height="240" rx="8" stroke="#2A2A32" stroke-width="2" stroke-dasharray="8 8"/>
+  <rect x="305" y="88" width="190" height="240" rx="8" stroke="#E85D2A" stroke-width="2" fill="#E85D2A" fill-opacity="0.06"/>
+  <rect x="546" y="88" width="190" height="240" rx="8" stroke="#2A2A32" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="400" y="212" text-anchor="middle" fill="#F4F4F6" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="700" letter-spacing="4">KORA-01</text>
+  <text x="400" y="246" text-anchor="middle" fill="#A1A1AA" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="2">BAY LEVEL G</text>
+  <rect x="64" y="388" width="672" height="44" rx="8" fill="#1A1A1F" stroke="#24242A"/>
+  <circle cx="90" cy="410" r="5" fill="#E85D2A"/>
+  <text x="108" y="415" fill="#E4E4E7" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">4th Block Courtyard Park • KORAMANGALA</text>
+</svg>

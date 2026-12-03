@@ -1,0 +1,392 @@
+[
+  {
+    "id": "user-1",
+    "name": "Aarav Menon",
+    "phone": "9845011223",
+    "area": "Indiranagar",
+    "joinDate": "2026-01-12",
+    "vehicles": [
+      {
+        "id": "veh-1",
+        "type": "car",
+        "plate": "KA 03 MN 4821",
+        "label": "Hyundai Creta"
+      },
+      {
+        "id": "veh-2",
+        "type": "bike",
+        "plate": "KA 03 JV 9012",
+        "label": "Ather 450X"
+      }
+    ],
+    "walletBalance": 650
+  },
+  {
+    "id": "user-2",
+    "name": "Priya Nair",
+    "phone": "9880123456",
+    "area": "Koramangala",
+    "joinDate": "2026-01-19",
+    "vehicles": [
+      {
+        "id": "veh-3",
+        "type": "car",
+        "plate": "KA 01 AB 3319",
+        "label": "Tata Nexon EV"
+      }
+    ],
+    "walletBalance": 350
+  },
+  {
+    "id": "user-3",
+    "name": "Rohan Kulkarni",
+    "phone": "9900112233",
+    "area": "HSR Layout",
+    "joinDate": "2026-01-25",
+    "vehicles": [
+      {
+        "id": "veh-4",
+        "type": "car",
+        "plate": "KA 05 MK 7741",
+        "label": "Honda City"
+      }
+    ],
+    "walletBalance": 500
+  },
+  {
+    "id": "user-4",
+    "name": "Sneha Reddy",
+    "phone": "9740112299",
+    "area": "Whitefield",
+    "joinDate": "2026-02-02",
+    "vehicles": [
+      {
+        "id": "veh-5",
+        "type": "car",
+        "plate": "KA 53 EF 1204",
+        "label": "MG ZS EV"
+      }
+    ],
+    "walletBalance": 650
+  },
+  {
+    "id": "user-5",
+    "name": "Vikramaditya Rao",
+    "phone": "9845198765",
+    "area": "Jayanagar",
+    "joinDate": "2026-02-11",
+    "vehicles": [
+      {
+        "id": "veh-6",
+        "type": "car",
+        "plate": "KA 05 Z 8801",
+        "label": "Maruti Baleno"
+      }
+    ],
+    "walletBalance": 800
+  },
+  {
+    "id": "user-6",
+    "name": "Ananya Iyer",
+    "phone": "9986012345",
+    "area": "MG Road",
+    "joinDate": "2026-02-18",
+    "vehicles": [
+      {
+        "id": "veh-7",
+        "type": "car",
+        "plate": "KA 01 CD 4512",
+        "label": "Kia Seltos"
+      }
+    ],
+    "walletBalance": 950
+  },
+  {
+    "id": "user-7",
+    "name": "Karthik Gowda",
+    "phone": "9611223344",
+    "area": "Malleshwaram",
+    "joinDate": "2026-02-24",
+    "vehicles": [
+      {
+        "id": "veh-8",
+        "type": "bike",
+        "plate": "KA 02 HB 6621",
+        "label": "Royal Enfield Hunter"
+      }
+    ],
+    "walletBalance": 200
+  },
+  {
+    "id": "user-8",
+    "name": "Meera Krishnan",
+    "phone": "9844099887",
+    "area": "Sadashivanagar",
+    "joinDate": "2026-03-04",
+    "vehicles": [
+      {
+        "id": "veh-9",
+        "type": "car",
+        "plate": "KA 04 PQ 1190",
+        "label": "VW Virtus"
+      }
+    ],
+    "walletBalance": 350
+  },
+  {
+    "id": "user-9",
+    "name": "Siddharth Joshi",
+    "phone": "9731044556",
+    "area": "Indiranagar",
+    "joinDate": "2026-03-10",
+    "vehicles": [
+      {
+        "id": "veh-10",
+        "type": "car",
+        "plate": "KA 03 RT 5520",
+        "label": "Skoda Kushaq"
+      }
+    ],
+    "walletBalance": 500
+  },
+  {
+    "id": "user-10",
+    "name": "Divya Hegde",
+    "phone": "9901234567",
+    "area": "Koramangala",
+    "joinDate": "2026-03-19",
+    "vehicles": [
+      {
+        "id": "veh-11",
+        "type": "car",
+        "plate": "KA 01 GH 9931",
+        "label": "Maruti Swift"
+      }
+    ],
+    "walletBalance": 650
+  },
+  {
+    "id": "user-11",
+    "name": "Nikhil Deshmukh",
+    "phone": "9886778899",
+    "area": "HSR Layout",
+    "joinDate": "2026-04-02",
+    "vehicles": [
+      {
+        "id": "veh-12",
+        "type": "bike",
+        "plate": "KA 51 KL 3044",
+        "label": "TVS iQube"
+      }
+    ],
+    "walletBalance": 800
+  },
+  {
+    "id": "user-12",
+    "name": "Kavya Shetty",
+    "phone": "9741223388",
+    "area": "Whitefield",
+    "joinDate": "2026-04-15",
+    "vehicles": [
+      {
+        "id": "veh-13",
+        "type": "car",
+        "plate": "KA 53 MN 6410",
+        "label": "Hyundai i20"
+      }
+    ],
+    "walletBalance": 950
+  },
+  {
+    "id": "user-13",
+    "name": "Arjun Malhotra",
+    "phone": "9845667788",
+    "area": "MG Road",
+    "joinDate": "2026-05-01",
+    "vehicles": [
+      {
+        "id": "veh-14",
+        "type": "car",
+        "plate": "KA 01 XY 2048",
+        "label": "Mahindra XUV700"
+      }
+    ],
+    "walletBalance": 200
+  },
+  {
+    "id": "user-14",
+    "name": "Pooja Bhat",
+    "phone": "9945011992",
+    "area": "Jayanagar",
+    "joinDate": "2026-05-14",
+    "vehicles": [
+      {
+        "id": "veh-15",
+        "type": "car",
+        "plate": "KA 05 AA 7182",
+        "label": "Honda Elevate"
+      }
+    ],
+    "walletBalance": 350
+  },
+  {
+    "id": "user-15",
+    "name": "Rahul Verma",
+    "phone": "9632114477",
+    "area": "Electronic City",
+    "joinDate": "2026-06-03",
+    "vehicles": [
+      {
+        "id": "veh-16",
+        "type": "car",
+        "plate": "KA 51 BB 4093",
+        "label": "Tata Punch"
+      }
+    ],
+    "walletBalance": 500
+  },
+  {
+    "id": "user-16",
+    "name": "Nandini Murthy",
+    "phone": "9845221100",
+    "area": "Malleshwaram",
+    "joinDate": "2026-06-21",
+    "vehicles": [
+      {
+        "id": "veh-17",
+        "type": "car",
+        "plate": "KA 02 CC 8320",
+        "label": "Toyota Hyryder"
+      }
+    ],
+    "walletBalance": 650
+  },
+  {
+    "id": "user-17",
+    "name": "Devansh Kapoor",
+    "phone": "9916554433",
+    "area": "Indiranagar",
+    "joinDate": "2026-07-08",
+    "vehicles": [
+      {
+        "id": "veh-18",
+        "type": "car",
+        "plate": "KA 03 DD 1954",
+        "label": "BMW X1"
+      }
+    ],
+    "walletBalance": 800
+  },
+  {
+    "id": "user-18",
+    "name": "Shruti Kulkarni",
+    "phone": "9742331100",
+    "area": "Koramangala",
+    "joinDate": "2026-07-29",
+    "vehicles": [
+      {
+        "id": "veh-19",
+        "type": "bike",
+        "plate": "KA 01 EE 5012",
+        "label": "Ola S1 Pro"
+      }
+    ],
+    "walletBalance": 950
+  },
+  {
+    "id": "user-19",
+    "name": "Manish Agarwal",
+    "phone": "9880998811",
+    "area": "Whitefield",
+    "joinDate": "2026-08-14",
+    "vehicles": [
+      {
+        "id": "veh-20",
+        "type": "car",
+        "plate": "KA 53 FF 7760",
+        "label": "Maruti Grand Vitara"
+      }
+    ],
+    "walletBalance": 200
+  },
+  {
+    "id": "user-20",
+    "name": "Tanvi Deshpande",
+    "phone": "9902445566",
+    "area": "HSR Layout",
+    "joinDate": "2026-09-05",
+    "vehicles": [
+      {
+        "id": "veh-21",
+        "type": "car",
+        "plate": "KA 51 GG 2289",
+        "label": "Hyundai Venue"
+      }
+    ],
+    "walletBalance": 350
+  },
+  {
+    "id": "user-21",
+    "name": "Varun S",
+    "phone": "9845339911",
+    "area": "Indiranagar",
+    "joinDate": "2026-09-22",
+    "vehicles": [
+      {
+        "id": "veh-22",
+        "type": "car",
+        "plate": "KA 03 HH 4401",
+        "label": "Tata Tiago EV"
+      }
+    ],
+    "walletBalance": 500
+  },
+  {
+    "id": "user-22",
+    "name": "Lakshmi Prasad",
+    "phone": "9739887766",
+    "area": "Jayanagar",
+    "joinDate": "2026-10-11",
+    "vehicles": [
+      {
+        "id": "veh-23",
+        "type": "car",
+        "plate": "KA 05 JJ 6102",
+        "label": "Kia Sonet"
+      }
+    ],
+    "walletBalance": 650
+  },
+  {
+    "id": "user-23",
+    "name": "Aditi Sharma",
+    "phone": "9886112200",
+    "area": "MG Road",
+    "joinDate": "2026-11-03",
+    "vehicles": [
+      {
+        "id": "veh-24",
+        "type": "car",
+        "plate": "KA 01 KK 9023",
+        "label": "MG Hector"
+      }
+    ],
+    "walletBalance": 800
+  },
+  {
+    "id": "user-24",
+    "name": "Pranav Nambiar",
+    "phone": "9980776655",
+    "area": "Koramangala",
+    "joinDate": "2026-11-19",
+    "vehicles": [
+      {
+        "id": "veh-25",
+        "type": "car",
+        "plate": "KA 01 LL 3487",
+        "label": "Honda Amaze"
+      }
+    ],
+    "walletBalance": 950
+  }
+]

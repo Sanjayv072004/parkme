@@ -1,0 +1,267 @@
+[
+  {
+    "id": "lot-indiranagar",
+    "vendorId": "vendor-1",
+    "name": "100ft Road Basement Hub",
+    "area": "Indiranagar",
+    "address": "742, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038",
+    "description": "Well-lit two-level basement parking beneath commercial complex, 2 mins walk from CMH Road Metro and 100ft Rd dining.",
+    "distanceKm": 0.6,
+    "pricePerHour": 50,
+    "peakPricePerHour": 70,
+    "rating": 4.8,
+    "reviewCount": 312,
+    "openHours": "24x7",
+    "amenities": ["Covered", "EV Charging", "24x7", "CCTV", "Security Guard"],
+    "photos": [
+      "/images/lots/lot-indiranagar-1.svg",
+      "/images/lots/lot-indiranagar-2.svg"
+    ],
+    "mapPos": { "x": 66, "y": 40 },
+    "upiId": "100fthub.park@okaxis",
+    "upiName": "Indiranagar ParkWorks LLP",
+    "status": "approved",
+    "slots": [
+      { "id": "ind-a1", "label": "A1", "status": "free", "type": "car" },
+      { "id": "ind-a2", "label": "A2", "status": "busy", "type": "car" },
+      { "id": "ind-a3", "label": "A3", "status": "free", "type": "car" },
+      { "id": "ind-a4", "label": "A4", "status": "free", "type": "ev" },
+      { "id": "ind-b1", "label": "B1", "status": "busy", "type": "car" },
+      { "id": "ind-b2", "label": "B2", "status": "free", "type": "car" },
+      { "id": "ind-b3", "label": "B3", "status": "free", "type": "ev" },
+      { "id": "ind-b4", "label": "B4", "status": "busy", "type": "bike" }
+    ]
+  },
+  {
+    "id": "lot-koramangala",
+    "vendorId": "vendor-2",
+    "name": "4th Block Courtyard Park",
+    "area": "Koramangala",
+    "address": "18, 80 Feet Road, 4th Block, Koramangala, Bengaluru 560034",
+    "description": "Gated courtyard parking right off 80ft Road near Sony World Junction. Ideal for cafes, breweries, and evening errands.",
+    "distanceKm": 1.2,
+    "pricePerHour": 40,
+    "peakPricePerHour": 60,
+    "rating": 4.6,
+    "reviewCount": 248,
+    "openHours": "06:00 AM - 12:00 AM",
+    "amenities": ["Covered", "CCTV", "Security Guard", "Bike Zone"],
+    "photos": [
+      "/images/lots/lot-koramangala-1.svg",
+      "/images/lots/lot-koramangala-2.svg"
+    ],
+    "mapPos": { "x": 60, "y": 64 },
+    "upiId": "kora4park@ybl",
+    "upiName": "Koramangala Mobility Spaces",
+    "status": "approved",
+    "slots": [
+      { "id": "kor-a1", "label": "A1", "status": "free", "type": "car" },
+      { "id": "kor-a2", "label": "A2", "status": "free", "type": "car" },
+      { "id": "kor-a3", "label": "A3", "status": "busy", "type": "car" },
+      { "id": "kor-b1", "label": "B1", "status": "free", "type": "car" },
+      { "id": "kor-b2", "label": "B2", "status": "busy", "type": "bike" },
+      { "id": "kor-b3", "label": "B3", "status": "free", "type": "bike" }
+    ]
+  },
+  {
+    "id": "lot-mgroad",
+    "vendorId": "vendor-3",
+    "name": "MG Road Metro Multi-Level",
+    "area": "MG Road",
+    "address": "44, Mahatma Gandhi Road, Shanthala Nagar, Ashok Nagar, Bengaluru 560001",
+    "description": "Multi-level automated ramp parking 120m from MG Road Metro Station and Church Street.",
+    "distanceKm": 1.9,
+    "pricePerHour": 60,
+    "peakPricePerHour": 80,
+    "rating": 4.7,
+    "reviewCount": 419,
+    "openHours": "24x7",
+    "amenities": ["Covered", "EV Charging", "24x7", "CCTV", "Valet"],
+    "photos": [
+      "/images/lots/lot-mgroad-1.svg",
+      "/images/lots/lot-mgroad-2.svg"
+    ],
+    "mapPos": { "x": 47, "y": 43 },
+    "upiId": "mgmetro.park@icici",
+    "upiName": "Central Metro Park Pvt Ltd",
+    "status": "approved",
+    "slots": [
+      { "id": "mgr-p1", "label": "P1", "status": "busy", "type": "car" },
+      { "id": "mgr-p2", "label": "P2", "status": "free", "type": "car" },
+      { "id": "mgr-p3", "label": "P3", "status": "free", "type": "ev" },
+      { "id": "mgr-p4", "label": "P4", "status": "busy", "type": "car" },
+      { "id": "mgr-p5", "label": "P5", "status": "free", "type": "car" },
+      { "id": "mgr-p6", "label": "P6", "status": "free", "type": "car" }
+    ]
+  },
+  {
+    "id": "lot-hsr",
+    "vendorId": "vendor-4",
+    "name": "HSR Sector 2 Smart Lot",
+    "area": "HSR Layout",
+    "address": "27th Main Road, Sector 2, HSR Layout, Bengaluru 560102",
+    "description": "Clean open & semi-covered bays along 27th Main startup corridor with fast AC EV chargers.",
+    "distanceKm": 2.4,
+    "pricePerHour": 30,
+    "rating": 4.5,
+    "reviewCount": 176,
+    "openHours": "24x7",
+    "amenities": ["EV Charging", "24x7", "CCTV", "Bike Zone"],
+    "photos": [
+      "/images/lots/lot-hsr-1.svg",
+      "/images/lots/lot-hsr-2.svg"
+    ],
+    "mapPos": { "x": 64, "y": 78 },
+    "upiId": "hsrsmartlot@okhdfcbank",
+    "upiName": "HSR Sector 2 Parking Co",
+    "status": "approved",
+    "slots": [
+      { "id": "hsr-1", "label": "S1", "status": "free", "type": "car" },
+      { "id": "hsr-2", "label": "S2", "status": "free", "type": "ev" },
+      { "id": "hsr-3", "label": "S3", "status": "free", "type": "car" },
+      { "id": "hsr-4", "label": "S4", "status": "busy", "type": "car" },
+      { "id": "hsr-5", "label": "S5", "status": "free", "type": "bike" }
+    ]
+  },
+  {
+    "id": "lot-whitefield",
+    "vendorId": "vendor-5",
+    "name": "ITPL Tech Park Annex",
+    "area": "Whitefield",
+    "address": "Whitefield Main Road, Pattandur Agrahara, Whitefield, Bengaluru 560066",
+    "description": "Spacious covered visitor bays next to ITPL Gate 2 with dedicated EV fast-charging row.",
+    "distanceKm": 8.6,
+    "pricePerHour": 35,
+    "rating": 4.4,
+    "reviewCount": 192,
+    "openHours": "05:30 AM - 11:30 PM",
+    "amenities": ["Covered", "EV Charging", "CCTV", "Security Guard"],
+    "photos": [
+      "/images/lots/lot-whitefield-1.svg",
+      "/images/lots/lot-whitefield-2.svg"
+    ],
+    "mapPos": { "x": 86, "y": 38 },
+    "upiId": "itplannex@oksbi",
+    "upiName": "Whitefield TechBay Infra",
+    "status": "approved",
+    "slots": [
+      { "id": "wf-1", "label": "W1", "status": "free", "type": "car" },
+      { "id": "wf-2", "label": "W2", "status": "busy", "type": "car" },
+      { "id": "wf-3", "label": "W3", "status": "free", "type": "ev" },
+      { "id": "wf-4", "label": "W4", "status": "free", "type": "car" },
+      { "id": "wf-5", "label": "W5", "status": "free", "type": "bike" }
+    ]
+  },
+  {
+    "id": "lot-jayanagar",
+    "vendorId": "vendor-6",
+    "name": "Jayanagar 4th Block Plaza",
+    "area": "Jayanagar",
+    "address": "11th Main Road, 4th Block, Jayanagar, Bengaluru 560011",
+    "description": "Quiet shaded compound steps away from Jayanagar Shopping Complex and Cool Joint.",
+    "distanceKm": 3.5,
+    "pricePerHour": 30,
+    "rating": 4.7,
+    "reviewCount": 284,
+    "openHours": "06:00 AM - 11:00 PM",
+    "amenities": ["Covered", "Security Guard", "Bike Zone"],
+    "photos": [
+      "/images/lots/lot-jayanagar-1.svg",
+      "/images/lots/lot-jayanagar-2.svg"
+    ],
+    "mapPos": { "x": 40, "y": 72 },
+    "upiId": "jayanagarplaza@ybl",
+    "upiName": "South Bengaluru Parkers",
+    "status": "approved",
+    "slots": [
+      { "id": "jay-1", "label": "J1", "status": "free", "type": "car" },
+      { "id": "jay-2", "label": "J2", "status": "free", "type": "car" },
+      { "id": "jay-3", "label": "J3", "status": "busy", "type": "car" },
+      { "id": "jay-4", "label": "J4", "status": "free", "type": "bike" }
+    ]
+  },
+  {
+    "id": "lot-malleshwaram",
+    "vendorId": "vendor-7",
+    "name": "Sampige Road Covered Bay",
+    "area": "Malleshwaram",
+    "address": "112, Sampige Road, between 7th & 8th Cross, Malleshwaram, Bengaluru 560003",
+    "description": "Wide-aisle covered parking close to Mantri Square Metro and Sampige market.",
+    "distanceKm": 4.9,
+    "pricePerHour": 35,
+    "rating": 4.6,
+    "reviewCount": 141,
+    "openHours": "24x7",
+    "amenities": ["Covered", "24x7", "CCTV"],
+    "photos": [
+      "/images/lots/lot-malleshwaram-1.svg",
+      "/images/lots/lot-malleshwaram-2.svg"
+    ],
+    "mapPos": { "x": 28, "y": 27 },
+    "upiId": "sampigebay@okaxis",
+    "upiName": "NorthWest Urban Parking",
+    "status": "approved",
+    "slots": [
+      { "id": "mal-1", "label": "M1", "status": "free", "type": "car" },
+      { "id": "mal-2", "label": "M2", "status": "busy", "type": "car" },
+      { "id": "mal-3", "label": "M3", "status": "free", "type": "car" },
+      { "id": "mal-4", "label": "M4", "status": "free", "type": "bike" }
+    ]
+  },
+  {
+    "id": "lot-sadashivanagar",
+    "vendorId": "vendor-8",
+    "name": "Sankey Tank Boulevard Park",
+    "area": "Sadashivanagar",
+    "address": "8th Main Road, Near Sankey Tank, Sadashivanagar, Bengaluru 560080",
+    "description": "Tree-lined private compound with valet assistance and 24x7 CCTV monitoring.",
+    "distanceKm": 5.3,
+    "pricePerHour": 45,
+    "rating": 4.9,
+    "reviewCount": 98,
+    "openHours": "24x7",
+    "amenities": ["24x7", "CCTV", "Valet", "Security Guard"],
+    "photos": [
+      "/images/lots/lot-sadashivanagar-1.svg",
+      "/images/lots/lot-sadashivanagar-2.svg"
+    ],
+    "mapPos": { "x": 33, "y": 19 },
+    "upiId": "sankeypark@icici",
+    "upiName": "Sankey Estate Mobility",
+    "status": "approved",
+    "slots": [
+      { "id": "sad-1", "label": "V1", "status": "free", "type": "car" },
+      { "id": "sad-2", "label": "V2", "status": "free", "type": "car" },
+      { "id": "sad-3", "label": "V3", "status": "busy", "type": "car" },
+      { "id": "sad-4", "label": "V4", "status": "free", "type": "ev" }
+    ]
+  },
+  {
+    "id": "lot-ecity",
+    "vendorId": "vendor-9",
+    "name": "Electronic City Phase 1 Hub",
+    "area": "Electronic City",
+    "address": "Hosur Road, Konappana Agrahara, Electronic City Phase 1, Bengaluru 560100",
+    "description": "Budget-friendly commuter parking right off Elevated Expressway toll exit with EV points.",
+    "distanceKm": 11.4,
+    "pricePerHour": 25,
+    "rating": 4.3,
+    "reviewCount": 165,
+    "openHours": "24x7",
+    "amenities": ["EV Charging", "24x7", "Security Guard", "Bike Zone"],
+    "photos": [
+      "/images/lots/lot-ecity-1.svg",
+      "/images/lots/lot-ecity-2.svg"
+    ],
+    "mapPos": { "x": 72, "y": 89 },
+    "upiId": "ecityhub@oksbi",
+    "upiName": "Hosur Road ParkZone",
+    "status": "pending",
+    "slots": [
+      { "id": "ec-1", "label": "E1", "status": "free", "type": "car" },
+      { "id": "ec-2", "label": "E2", "status": "free", "type": "car" },
+      { "id": "ec-3", "label": "E3", "status": "free", "type": "ev" },
+      { "id": "ec-4", "label": "E4", "status": "busy", "type": "bike" }
+    ]
+  }
+]

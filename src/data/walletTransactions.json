@@ -1,0 +1,47 @@
+[
+  {
+    "id": "TXN-1001",
+    "userId": "user-1",
+    "type": "topup",
+    "amount": 500,
+    "description": "Wallet top-up via UPI QR",
+    "referenceId": "UPI9920112201",
+    "createdAt": "2026-11-27T18:00:00.000Z"
+  },
+  {
+    "id": "TXN-1002",
+    "userId": "user-1",
+    "type": "payment",
+    "amount": 100,
+    "description": "100ft Road Basement Hub (Slot A1, 2 hrs)",
+    "referenceId": "PKM-8800",
+    "createdAt": "2026-11-28T18:00:00.000Z"
+  },
+  {
+    "id": "TXN-1003",
+    "userId": "user-1",
+    "type": "refund",
+    "amount": 90,
+    "description": "Refund for cancelled booking PKM-8803",
+    "referenceId": "PKM-8803",
+    "createdAt": "2026-11-29T18:00:00.000Z"
+  },
+  {
+    "id": "TXN-1004",
+    "userId": "user-1",
+    "type": "topup",
+    "amount": 500,
+    "description": "Wallet top-up via UPI QR",
+    "referenceId": "UPI9920118844",
+    "createdAt": "2026-12-01T18:00:00.000Z"
+  },
+  {
+    "id": "TXN-1005",
+    "userId": "user-1",
+    "type": "payment",
+    "amount": 120,
+    "description": "4th Block Courtyard Park (Slot A3, 3 hrs)",
+    "referenceId": "PKM-9041",
+    "createdAt": "2026-12-03T17:20:00.000Z"
+  }
+]

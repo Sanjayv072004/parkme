@@ -1,0 +1,47 @@
+[
+  {
+    "id": "PAY-101",
+    "vendorId": "vendor-1",
+    "lotId": "lot-indiranagar",
+    "lotName": "100ft Road Basement Hub",
+    "period": "Nov 16 - Nov 30, 2026",
+    "grossAmount": 1840,
+    "commissionAmount": 184,
+    "refundsAmount": 90,
+    "netAmount": 1566,
+    "paidAmount": 1566,
+    "status": "paid",
+    "referenceId": "NEFT2612019941",
+    "paidAt": "2026-12-01T10:30:00.000Z"
+  },
+  {
+    "id": "PAY-102",
+    "vendorId": "vendor-2",
+    "lotId": "lot-koramangala",
+    "lotName": "4th Block Courtyard Park",
+    "period": "Nov 16 - Nov 30, 2026",
+    "grossAmount": 1420,
+    "commissionAmount": 142,
+    "refundsAmount": 0,
+    "netAmount": 1278,
+    "paidAmount": 600,
+    "status": "partial",
+    "referenceId": "IMPS2612021120",
+    "paidAt": "2026-12-02T14:15:00.000Z"
+  },
+  {
+    "id": "PAY-103",
+    "vendorId": "vendor-4",
+    "lotId": "lot-hsr",
+    "lotName": "HSR Sector 2 Smart Lot",
+    "period": "Nov 16 - Nov 30, 2026",
+    "grossAmount": 980,
+    "commissionAmount": 98,
+    "refundsAmount": 0,
+    "netAmount": 882,
+    "paidAmount": 882,
+    "status": "paid",
+    "referenceId": "NEFT2612018812",
+    "paidAt": "2026-12-01T10:35:00.000Z"
+  }
+]
