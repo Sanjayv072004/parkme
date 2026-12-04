@@ -28,6 +28,9 @@ import {
   Skeleton,
 } from "@/components/ui/primitives";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import RubberSegment from "@/components/ui/RubberSegment";
+import SpecularButton from "@/components/ui/SpecularButton";
+import ShinyText from "@/components/ui/ShinyText";
 import { useHasHydrated, useParkStore } from "@/store/useParkStore";
 import type { Amenity, ParkingSlot } from "@/types/parking";
 
@@ -250,8 +253,14 @@ export default function VendorPage() {
         <div>
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#E85D2A]">
-                ParkMee Vendor
+              <div className="text-xs font-semibold uppercase tracking-wider">
+                <ShinyText
+                  text="ParkMee Vendor"
+                  color="#E85D2A"
+                  shineColor="#ffffff"
+                  speed={2.5}
+                  shineWidth={40}
+                />
               </div>
               <div className="mt-1 text-base font-bold text-primary truncate">
                 {lot.name}
@@ -480,24 +489,28 @@ export default function VendorPage() {
                   frees the slot and refunds 100% to the driver&apos;s wallet.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {(["all", "confirmed", "completed", "cancelled"] as const).map(
-                  (f) => (
-                    <button
-                      key={f}
-                      type="button"
-                      onClick={() => setBookingFilter(f)}
-                      className={`min-h-[34px] rounded-full border px-3 text-xs font-medium capitalize cursor-pointer ${
-                        bookingFilter === f
-                          ? "border-[#E85D2A] bg-[#E85D2A] text-white"
-                          : "border-subtle bg-surface text-secondary"
-                      }`}
-                    >
-                      {f}
-                    </button>
+              <RubberSegment
+                items={[
+                  { value: "all", label: "All" },
+                  { value: "confirmed", label: "Confirmed" },
+                  { value: "completed", label: "Completed" },
+                  { value: "cancelled", label: "Cancelled" },
+                ]}
+                value={bookingFilter}
+                onChange={(val) =>
+                  setBookingFilter(
+                    val as "all" | "confirmed" | "completed" | "cancelled"
                   )
-                )}
-              </div>
+                }
+                trackColor="var(--bg-elevated)"
+                thumbColor="#E85D2A"
+                textColor="var(--text-primary)"
+                activeTextColor="#ffffff"
+                size="sm"
+                radius={10}
+                equalSlots={false}
+                aria-label="Filter vendor bookings"
+              />
             </div>
 
             {filteredBookings.length === 0 ? (
@@ -761,9 +774,21 @@ export default function VendorPage() {
                 </div>
               </div>
 
-              <Button type="submit" size="lg">
+              <SpecularButton
+                type="submit"
+                size="md"
+                radius={12}
+                tint="#E85D2A"
+                tintOpacity={0.9}
+                textColor="#ffffff"
+                lineColor="#ffffff"
+                baseColor="#E85D2A"
+                intensity={0.95}
+                idleIntensity={0.4}
+                className="font-semibold"
+              >
                 Save Changes
-              </Button>
+              </SpecularButton>
             </Card>
           </form>
         )}
@@ -961,22 +986,21 @@ export default function VendorPage() {
                   {chartRange === "daily" ? "Last 7 Days" : "Last 6 Months"}{" "}
                   Revenue (₹)
                 </div>
-                <div className="flex rounded-xl border border-subtle bg-elevated p-1">
-                  {(["daily", "monthly"] as const).map((r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setChartRange(r)}
-                      className={`min-h-[30px] rounded-lg px-2.5 text-xs font-semibold capitalize cursor-pointer ${
-                        chartRange === r
-                          ? "bg-[#E85D2A] text-white"
-                          : "text-secondary"
-                      }`}
-                    >
-                      {r}
-                    </button>
-                  ))}
-                </div>
+                <RubberSegment
+                  items={[
+                    { value: "daily", label: "Daily" },
+                    { value: "monthly", label: "Monthly" },
+                  ]}
+                  value={chartRange}
+                  onChange={(val) => setChartRange(val as "daily" | "monthly")}
+                  trackColor="var(--bg-elevated)"
+                  thumbColor="#E85D2A"
+                  textColor="var(--text-primary)"
+                  activeTextColor="#ffffff"
+                  size="sm"
+                  radius={10}
+                  aria-label="Chart range"
+                />
               </div>
               <div className="flex h-44 items-end gap-3">
                 {activeBars.map((bar) => (

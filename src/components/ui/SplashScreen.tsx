@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import ShinyText from "@/components/ui/ShinyText";
 
 export function SplashScreen() {
   const prefersReduced = useReducedMotion();
@@ -27,7 +28,7 @@ export function SplashScreen() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReduced ? 0 : 0.35 }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-canvas"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-canvas/65 backdrop-blur-md"
           aria-label="ParkMee"
         >
           <motion.div
@@ -51,8 +52,16 @@ export function SplashScreen() {
                 />
               </svg>
             </div>
-            <span className="text-2xl font-bold tracking-tight text-primary">
-              ParkMee
+            <span className="text-2xl font-bold tracking-tight">
+              <ShinyText
+                text="ParkMee"
+                color="#E85D2A"
+                shineColor="#ffffff"
+                speed={1.8}
+                shineWidth={45}
+                softness={0.8}
+                glow={0.2}
+              />
             </span>
           </motion.div>
         </motion.div>

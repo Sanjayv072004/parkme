@@ -10,8 +10,9 @@ import {
   Timer,
   Wallet,
 } from "lucide-react";
-import { BottomSheet, Button } from "@/components/ui/primitives";
+import { BottomSheet } from "@/components/ui/primitives";
 import { QrCodeSvg } from "@/components/ui/QrCodeSvg";
+import SpecularButton from "@/components/ui/SpecularButton";
 import type { ParkingLot, Vehicle } from "@/types/parking";
 
 interface PaymentSheetProps {
@@ -171,25 +172,39 @@ export function PaymentSheet({
                     Insufficient wallet balance (need ₹{amount - walletBalance}{" "}
                     more).
                   </div>
-                  <Button
+                  <SpecularButton
                     type="button"
-                    variant="secondary"
-                    className="w-full"
+                    size="sm"
+                    radius={12}
+                    tint="var(--text-primary)"
+                    tintOpacity={0.06}
+                    textColor="var(--text-primary)"
+                    lineColor="#E85D2A"
+                    baseColor="var(--border-strong)"
+                    className="w-full font-semibold"
                     onClick={onOpenAddMoney}
                   >
                     <Plus className="h-4 w-4" />
                     Add money to Wallet
-                  </Button>
+                  </SpecularButton>
                 </div>
               ) : (
-                <Button
+                <SpecularButton
                   type="button"
-                  size="lg"
-                  className="w-full"
+                  size="md"
+                  radius={12}
+                  tint="#E85D2A"
+                  tintOpacity={0.9}
+                  textColor="#ffffff"
+                  lineColor="#ffffff"
+                  baseColor="#E85D2A"
+                  intensity={0.95}
+                  idleIntensity={0.4}
+                  className="w-full font-semibold"
                   onClick={() => triggerConfirm("wallet")}
                 >
                   Pay ₹{amount} from Wallet
-                </Button>
+                </SpecularButton>
               )}
             </div>
           ) : (
@@ -214,23 +229,37 @@ export function PaymentSheet({
               )}
 
               <div className="grid grid-cols-2 gap-2.5">
-                <Button
+                <SpecularButton
                   type="button"
-                  variant="secondary"
-                  size="lg"
+                  size="sm"
+                  radius={12}
+                  tint="var(--text-primary)"
+                  tintOpacity={0.06}
+                  textColor="var(--text-primary)"
+                  lineColor="#E85D2A"
+                  baseColor="var(--border-strong)"
                   onClick={() => setUpiLaunched(true)}
+                  className="font-semibold"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Open UPI app
-                </Button>
-                <Button
+                </SpecularButton>
+                <SpecularButton
                   type="button"
-                  variant="primary"
-                  size="lg"
+                  size="sm"
+                  radius={12}
+                  tint="#E85D2A"
+                  tintOpacity={0.9}
+                  textColor="#ffffff"
+                  lineColor="#ffffff"
+                  baseColor="#E85D2A"
+                  intensity={0.95}
+                  idleIntensity={0.4}
                   onClick={() => triggerConfirm("qr")}
+                  className="font-semibold"
                 >
                   I&apos;ve paid
-                </Button>
+                </SpecularButton>
               </div>
             </div>
           )}

@@ -12,6 +12,10 @@ import {
 import { Button, Card } from "@/components/ui/primitives";
 import { SplashScreen } from "@/components/ui/SplashScreen";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import Heatwave from "@/components/ui/Heatwave";
+import CodeSlots, { type CodeSlotsStatus } from "@/components/ui/CodeSlots";
+import SpecularButton from "@/components/ui/SpecularButton";
+import ShinyText from "@/components/ui/ShinyText";
 import { useParkStore } from "@/store/useParkStore";
 import type { UserRole } from "@/types/parking";
 
@@ -53,6 +57,7 @@ export default function LoginPage() {
   const [role, setRole] = useState<UserRole>("driver");
   const [phone, setPhone] = useState("9845011223");
   const [otp, setOtp] = useState("");
+  const [otpStatus, setOtpStatus] = useState<CodeSlotsStatus>("idle");
   const [error, setError] = useState("");
 
   const handlePhoneSubmit = (e: React.FormEvent) => {
@@ -66,38 +71,77 @@ export default function LoginPage() {
     setStep("otp");
   };
 
-  const handleOtpSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!/^\d{4}$/.test(otp.trim())) {
+  const verifyAndEnter = (code: string) => {
+    if (!/^\d{4}$/.test(code.trim())) {
+      setOtpStatus("error");
       setError("Enter any 4-digit OTP to continue.");
       return;
     }
     setError("");
-    login(role, phone);
-    router.push(`/${role}`);
+    setOtpStatus("success");
+    setTimeout(() => {
+      login(role, phone);
+      router.push(`/${role}`);
+    }, 480);
+  };
+
+  const handleOtpSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    verifyAndEnter(otp);
   };
 
   const selectRoleQuick = (r: (typeof ROLE_OPTIONS)[number]) => {
+    const changed = r.id !== role;
     setRole(r.id);
     setPhone(r.demoPhone);
+    setOtp("");
+    setOtpStatus("idle");
     setError("");
+    if (changed) {
+      setStep("otp");
+    }
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-10">
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-canvas px-4 py-10">
+      <div className="fixed inset-0 z-0">
+        <Heatwave
+          colors={["#ffffff", "#dd6811", "#dd9f66", "#292b2b", "#db6a1e"]}
+          source="bottom"
+          spacing={0.9}
+          spread={1}
+          heat={0.9}
+          speed={1}
+          mouseInteraction={true}
+          clickWave={true}
+          haze={0}
+          grain={0.09}
+          opacity={0.95}
+          mouseStrength={0.7}
+        />
+      </div>
+
       <SplashScreen />
 
-      <div className="w-full max-w-[400px]">
+      <div className="relative z-10 w-full max-w-[400px]">
         <div className="mb-6 flex items-start justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface px-3 py-1 text-xs font-medium text-secondary">
               <span className="h-2 w-2 rounded-full bg-[#E85D2A]" />
               Bengaluru Parking Marketplace
             </div>
-            <h1 className="mt-3 text-[28px] font-bold tracking-tight text-primary">
-              ParkMee
+            <h1 className="mt-3 text-[28px] font-bold tracking-tight">
+              <ShinyText
+                text="ParkMee"
+                color="#E85D2A"
+                shineColor="#ffffff"
+                speed={2.2}
+                shineWidth={45}
+                softness={0.8}
+                glow={0.18}
+              />
             </h1>
-            <p className="mt-1 text-sm text-secondary">
+            <p className="mt-1 text-sm font-semibold text-[#09090b] dark:text-[#f4f4f6] drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)] dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
               Hourly verified parking. Sign in to continue.
             </p>
           </div>
@@ -177,10 +221,22 @@ export default function LoginPage() {
                 <p className="text-xs font-medium text-[#EF4444]">{error}</p>
               )}
 
-              <Button type="submit" className="w-full" size="lg">
+              <SpecularButton
+                type="submit"
+                size="md"
+                radius={12}
+                tint="#E85D2A"
+                tintOpacity={0.88}
+                textColor="#ffffff"
+                lineColor="#ffffff"
+                baseColor="#E85D2A"
+                intensity={0.95}
+                idleIntensity={0.4}
+                className="w-full font-semibold"
+              >
                 Send OTP
                 <ArrowRight className="h-4 w-4" />
-              </Button>
+              </SpecularButton>
             </form>
           ) : (
             <form onSubmit={handleOtpSubmit} className="space-y-4">
@@ -197,6 +253,7 @@ export default function LoginPage() {
                     onClick={() => {
                       setStep("phone");
                       setOtp("");
+                      setOtpStatus("idle");
                       setError("");
                     }}
                     className="text-xs font-medium text-[#E85D2A] hover:underline cursor-pointer"
@@ -204,17 +261,29 @@ export default function LoginPage() {
                     Change
                   </button>
                 </div>
-                <input
-                  id="otp-input"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={4}
-                  autoFocus
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-                  placeholder="• • • •"
-                  className="h-12 w-full rounded-xl border border-subtle bg-elevated px-4 text-center text-lg font-semibold tracking-[0.5em] text-primary placeholder-muted outline-none focus:border-[#E85D2A] tabular-nums"
-                />
+                <div className="flex justify-center py-2">
+                  <CodeSlots
+                    length={4}
+                    value={otp}
+                    status={otpStatus}
+                    autoFocus
+                    onChange={(code) => {
+                      setOtp(code);
+                      if (otpStatus !== "idle") setOtpStatus("idle");
+                      if (error) setError("");
+                    }}
+                    onComplete={(code) => verifyAndEnter(code)}
+                    accentColor="#E85D2A"
+                    inkColor="var(--text-primary)"
+                    slotColor="var(--bg-elevated)"
+                    digitColor="#ffffff"
+                    dangerColor="#EF4444"
+                    slotSize={52}
+                    gap={10}
+                    radius={12}
+                    ariaLabel="4-digit OTP"
+                  />
+                </div>
               </div>
 
               {error && (
@@ -230,9 +299,21 @@ export default function LoginPage() {
                 >
                   Fill 1234
                 </Button>
-                <Button type="submit" className="flex-1" size="lg">
+                <SpecularButton
+                  type="submit"
+                  size="md"
+                  radius={12}
+                  tint="#E85D2A"
+                  tintOpacity={0.88}
+                  textColor="#ffffff"
+                  lineColor="#ffffff"
+                  baseColor="#E85D2A"
+                  intensity={0.95}
+                  idleIntensity={0.4}
+                  className="flex-1 font-semibold"
+                >
                   Verify & Enter
-                </Button>
+                </SpecularButton>
               </div>
             </form>
           )}

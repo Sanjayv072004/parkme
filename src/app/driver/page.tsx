@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Bell,
   Car,
   ChevronDown,
   Compass,
@@ -33,6 +32,10 @@ import {
   Skeleton,
 } from "@/components/ui/primitives";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import BellToggle from "@/components/ui/BellToggle";
+import RubberSegment from "@/components/ui/RubberSegment";
+import SpecularButton from "@/components/ui/SpecularButton";
+import ShinyText from "@/components/ui/ShinyText";
 import { StyledMapView } from "@/components/driver/StyledMapView";
 import { ParkingDetailSheet } from "@/components/driver/ParkingDetailSheet";
 import { PaymentSheet } from "@/components/driver/PaymentSheet";
@@ -311,41 +314,58 @@ export default function DriverPage() {
       <header className="hidden lg:block sticky top-0 z-30 border-b border-subtle bg-surface/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-6">
-            <span className="text-lg font-bold tracking-tight text-primary">
-              ParkMee
+            <span className="text-lg font-bold tracking-tight">
+              <ShinyText
+                text="ParkMee"
+                color="#E85D2A"
+                shineColor="#ffffff"
+                speed={2.4}
+                shineWidth={40}
+                softness={0.8}
+              />
             </span>
-            <nav className="flex items-center gap-1" aria-label="Desktop Navigation">
-              {navItems.map((item) => {
+            <RubberSegment
+              items={navItems.map((item) => {
                 const Icon = item.icon;
-                const active = tab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setTab(item.id)}
-                    className={`flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 text-xs font-semibold transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[#E85D2A] text-white"
-                        : "text-secondary hover:bg-elevated hover:text-primary"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {item.label}
-                  </button>
-                );
+                return {
+                  value: item.id,
+                  label: item.label,
+                  icon: <Icon className="h-3.5 w-3.5" />,
+                };
               })}
-            </nav>
+              value={tab}
+              onChange={(val) =>
+                setTab(val as "explore" | "bookings" | "wallet" | "profile")
+              }
+              trackColor="var(--bg-elevated)"
+              thumbColor="#E85D2A"
+              textColor="var(--text-primary)"
+              activeTextColor="#ffffff"
+              size="md"
+              radius={12}
+              equalSlots={false}
+              aria-label="Desktop Navigation"
+            />
           </div>
 
           <div className="flex items-center gap-3">
-            <button
+            <SpecularButton
               type="button"
+              size="sm"
+              radius={12}
+              tint="var(--text-primary)"
+              tintOpacity={0.05}
+              textColor="var(--text-primary)"
+              lineColor="#E85D2A"
+              baseColor="var(--border-strong)"
+              intensity={0.85}
+              idleIntensity={0.3}
               onClick={() => setTab("wallet")}
-              className="flex min-h-[38px] items-center gap-2 rounded-xl border border-subtle bg-elevated px-3 text-xs font-semibold text-primary hover:border-strong cursor-pointer tabular-nums"
+              className="tabular-nums font-semibold"
             >
               <Wallet className="h-3.5 w-3.5 text-[#E85D2A]" />
               ₹{currentUser?.walletBalance.toLocaleString("en-IN") ?? 0}
-            </button>
+            </SpecularButton>
             <ThemeToggle compact />
           </div>
         </div>
@@ -377,7 +397,7 @@ export default function DriverPage() {
                 </div>
               </button>
 
-              <div className="flex flex-1 max-w-md items-center gap-2 rounded-xl border border-subtle bg-surface px-3 h-11 focus-within:border-[#E85D2A]">
+              <div className="flex flex-1 max-w-md items-center gap-2 rounded-xl border border-subtle bg-surface/85 backdrop-blur-sm px-3 h-11 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] focus-within:border-[#E85D2A] transition-colors">
                 <Search className="h-4 w-4 text-muted" />
                 <input
                   type="text"
@@ -389,44 +409,55 @@ export default function DriverPage() {
               </div>
 
               {/* Mobile/Tablet Map-List toggle (hidden on lg where split view is always shown) */}
-              <button
-                type="button"
-                onClick={() =>
-                  setViewMode((v) => (v === "list" ? "map" : "list"))
-                }
-                className="flex lg:hidden min-h-[44px] items-center gap-1.5 rounded-xl border border-subtle bg-surface px-3 text-xs font-semibold text-primary cursor-pointer"
-              >
-                {viewMode === "list" ? (
-                  <>
-                    <MapIcon className="h-4 w-4 text-[#E85D2A]" />
-                    Map
-                  </>
-                ) : (
-                  <>
-                    <List className="h-4 w-4 text-[#E85D2A]" />
-                    List
-                  </>
-                )}
-              </button>
+              <div className="lg:hidden">
+                <RubberSegment
+                  items={[
+                    {
+                      value: "list",
+                      label: "List",
+                      icon: <List className="h-3.5 w-3.5" />,
+                    },
+                    {
+                      value: "map",
+                      label: "Map",
+                      icon: <MapIcon className="h-3.5 w-3.5" />,
+                    },
+                  ]}
+                  value={viewMode}
+                  onChange={(val) => setViewMode(val as "list" | "map")}
+                  trackColor="var(--bg-elevated)"
+                  thumbColor="#E85D2A"
+                  textColor="var(--text-primary)"
+                  activeTextColor="#ffffff"
+                  size="sm"
+                  radius={10}
+                  aria-label="Toggle list or map view"
+                />
+              </div>
             </div>
 
             {/* Filter Chips */}
-            <div className="flex gap-2 overflow-x-auto pb-1">
+            <div className="flex gap-2 overflow-x-auto pb-1.5 pt-0.5">
               {FILTERS.map((f) => {
                 const active = activeFilters.includes(f);
                 return (
-                  <button
+                  <SpecularButton
                     key={f}
                     type="button"
+                    size="sm"
+                    radius={999}
+                    tint={active ? "#E85D2A" : "var(--text-primary)"}
+                    tintOpacity={active ? 0.9 : 0.04}
+                    textColor={active ? "#ffffff" : "var(--text-primary)"}
+                    lineColor={active ? "#ffffff" : "#E85D2A"}
+                    baseColor={active ? "#E85D2A" : "var(--border-strong)"}
+                    intensity={active ? 0.95 : 0.7}
+                    idleIntensity={active ? 0.45 : 0.22}
                     onClick={() => toggleFilter(f)}
-                    className={`min-h-[36px] shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer ${
-                      active
-                        ? "border-[#E85D2A] bg-[#E85D2A] text-white"
-                        : "border-subtle bg-surface text-secondary hover:text-primary"
-                    }`}
+                    className="shrink-0 text-xs font-medium"
                   >
                     {f}
-                  </button>
+                  </SpecularButton>
                 );
               })}
             </div>
@@ -551,22 +582,25 @@ export default function DriverPage() {
               <h1 className="text-[22px] font-semibold tracking-tight">
                 Your Bookings
               </h1>
-              <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-subtle bg-surface p-1 w-full sm:w-80">
-                {(["active", "upcoming", "past"] as const).map((st) => (
-                  <button
-                    key={st}
-                    type="button"
-                    onClick={() => setBookingsSubTab(st)}
-                    className={`min-h-[36px] rounded-lg text-xs font-semibold capitalize transition-colors cursor-pointer ${
-                      bookingsSubTab === st
-                        ? "bg-[#E85D2A] text-white"
-                        : "text-secondary hover:text-primary"
-                    }`}
-                  >
-                    {st}
-                  </button>
-                ))}
-              </div>
+              <RubberSegment
+                items={[
+                  { value: "active", label: "Active" },
+                  { value: "upcoming", label: "Upcoming" },
+                  { value: "past", label: "Past" },
+                ]}
+                value={bookingsSubTab}
+                onChange={(val) =>
+                  setBookingsSubTab(val as "active" | "upcoming" | "past")
+                }
+                trackColor="var(--bg-elevated)"
+                thumbColor="#E85D2A"
+                textColor="var(--text-primary)"
+                activeTextColor="#ffffff"
+                size="md"
+                radius={10}
+                className="w-full sm:w-auto"
+                aria-label="Bookings filter"
+              />
             </div>
 
             {filteredBookings.length === 0 ? (
@@ -802,25 +836,35 @@ export default function DriverPage() {
                     +{Math.round(timeOffsetMs / 3600000)}h offset
                   </span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setNotifEnabled((n) => !n)}
-                  className="flex min-h-[50px] w-full items-center justify-between px-4 text-xs font-medium text-primary cursor-pointer"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Bell className="h-4 w-4 text-secondary" />
-                    Booking & Gate Alerts
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                      notifEnabled
-                        ? "bg-[#22C55E]/15 text-[#22C55E]"
-                        : "bg-elevated text-secondary"
-                    }`}
-                  >
-                    {notifEnabled ? "On" : "Off"}
-                  </span>
-                </button>
+                <div className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-2 text-xs font-medium text-primary">
+                  <span>Booking & Gate Alerts</span>
+                  <BellToggle
+                    offLabel="Alerts off"
+                    onLabel="Alerts on"
+                    size="sm"
+                    radius={18}
+                    color="var(--text-primary)"
+                    background="var(--bg-elevated)"
+                    onColor="#ffffff"
+                    onBackground="#E85D2A"
+                    badgeColor="#22C55E"
+                    count={
+                      userBookings.filter((b) => b.status === "confirmed")
+                        .length
+                    }
+                    badge
+                    waves
+                    pressed={notifEnabled}
+                    onChange={(next) => {
+                      setNotifEnabled(next);
+                      showToast(
+                        next
+                          ? "Booking & gate alerts enabled"
+                          : "Booking & gate alerts muted"
+                      );
+                    }}
+                  />
+                </div>
                 <button
                   type="button"
                   onClick={() => setHelpOpen(true)}

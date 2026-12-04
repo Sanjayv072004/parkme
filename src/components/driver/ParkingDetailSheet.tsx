@@ -11,7 +11,8 @@ import {
   Star,
   Zap,
 } from "lucide-react";
-import { Badge, BottomSheet, Button } from "@/components/ui/primitives";
+import { Badge, BottomSheet } from "@/components/ui/primitives";
+import SpecularButton from "@/components/ui/SpecularButton";
 import type { ParkingLot, Vehicle } from "@/types/parking";
 
 interface ParkingDetailSheetProps {
@@ -333,14 +334,22 @@ export function ParkingDetailSheet({
                 ₹{total}
               </div>
             </div>
-            <Button
-              size="lg"
+            <SpecularButton
+              size="md"
+              radius={12}
+              tint="#E85D2A"
+              tintOpacity={0.9}
+              textColor="#ffffff"
+              lineColor="#ffffff"
+              baseColor="#E85D2A"
+              intensity={0.95}
+              idleIntensity={0.35}
               disabled={!chosenSlot || !activeVehicle}
               onClick={handleContinue}
-              className="flex-1"
+              className="flex-1 font-semibold"
             >
               {chosenSlot ? `Continue • ₹${total}` : "Select a free slot"}
-            </Button>
+            </SpecularButton>
           </div>
         </div>
       </div>

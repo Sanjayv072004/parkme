@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { Badge, BottomSheet, Button, Card } from "@/components/ui/primitives";
 import { QrCodeSvg } from "@/components/ui/QrCodeSvg";
+import RubberSegment from "@/components/ui/RubberSegment";
+import SpecularButton from "@/components/ui/SpecularButton";
 import type { WalletTransaction } from "@/types/parking";
 
 interface WalletViewProps {
@@ -84,17 +86,25 @@ export function WalletView({
             </div>
           </div>
 
-          <Button
-            size="lg"
+          <SpecularButton
+            size="md"
+            radius={12}
+            tint="#E85D2A"
+            tintOpacity={0.9}
+            textColor="#ffffff"
+            lineColor="#ffffff"
+            baseColor="#E85D2A"
+            intensity={0.9}
+            idleIntensity={0.35}
             onClick={() => {
               setStep("amount");
               onOpenAddMoney();
             }}
-            className="w-full"
+            className="w-full font-semibold"
           >
             <Plus className="h-4 w-4" />
             Add money
-          </Button>
+          </SpecularButton>
         </Card>
 
         {/* Transaction History */}
@@ -103,29 +113,26 @@ export function WalletView({
             <h2 className="text-base font-semibold text-primary">
               Transaction History
             </h2>
-            <div className="flex flex-wrap gap-1.5">
-              {(
-                [
-                  { id: "all", label: "All" },
-                  { id: "topup", label: "Top-ups" },
-                  { id: "payment", label: "Payments" },
-                  { id: "refund", label: "Refunds" },
-                ] as const
-              ).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setFilter(f.id)}
-                  className={`min-h-[32px] rounded-full border px-3 text-xs font-medium cursor-pointer ${
-                    filter === f.id
-                      ? "border-[#E85D2A] bg-[#E85D2A] text-white"
-                      : "border-subtle bg-elevated text-secondary"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+            <RubberSegment
+              items={[
+                { value: "all", label: "All" },
+                { value: "topup", label: "Top-ups" },
+                { value: "payment", label: "Payments" },
+                { value: "refund", label: "Refunds" },
+              ]}
+              value={filter}
+              onChange={(val) =>
+                setFilter(val as "all" | "topup" | "payment" | "refund")
+              }
+              trackColor="var(--bg-elevated)"
+              thumbColor="#E85D2A"
+              textColor="var(--text-primary)"
+              activeTextColor="#ffffff"
+              size="sm"
+              radius={10}
+              equalSlots={false}
+              aria-label="Filter wallet transactions"
+            />
           </div>
 
           {filteredTxns.length === 0 ? (
@@ -231,14 +238,22 @@ export function WalletView({
                 className="h-12 w-full rounded-xl border border-subtle bg-elevated px-3.5 text-base font-bold text-primary outline-none focus:border-[#E85D2A] tabular-nums"
               />
             </div>
-            <Button
-              size="lg"
-              className="w-full"
+            <SpecularButton
+              size="md"
+              radius={12}
+              tint="#E85D2A"
+              tintOpacity={0.9}
+              textColor="#ffffff"
+              lineColor="#ffffff"
+              baseColor="#E85D2A"
+              intensity={0.95}
+              idleIntensity={0.4}
+              className="w-full font-semibold"
               disabled={parsedAmount < 10}
               onClick={() => setStep("qr")}
             >
               Proceed to QR Pay • ₹{parsedAmount}
-            </Button>
+            </SpecularButton>
           </div>
         )}
 
@@ -264,9 +279,21 @@ export function WalletView({
               >
                 Back
               </Button>
-              <Button className="flex-1" onClick={handleConfirmQr}>
+              <SpecularButton
+                size="sm"
+                radius={12}
+                tint="#E85D2A"
+                tintOpacity={0.9}
+                textColor="#ffffff"
+                lineColor="#ffffff"
+                baseColor="#E85D2A"
+                intensity={0.95}
+                idleIntensity={0.4}
+                className="flex-1 font-semibold"
+                onClick={handleConfirmQr}
+              >
                 I&apos;ve paid
-              </Button>
+              </SpecularButton>
             </div>
           </div>
         )}

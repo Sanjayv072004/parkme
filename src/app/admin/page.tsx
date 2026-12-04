@@ -24,6 +24,9 @@ import {
   Skeleton,
 } from "@/components/ui/primitives";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import RubberSegment from "@/components/ui/RubberSegment";
+import SpecularButton from "@/components/ui/SpecularButton";
+import ShinyText from "@/components/ui/ShinyText";
 import { useHasHydrated, useParkStore } from "@/store/useParkStore";
 import type { AppUser, BookingStatus, ParkingLot } from "@/types/parking";
 
@@ -368,8 +371,14 @@ export default function AdminPage() {
         <div>
           <div className="flex items-center justify-between gap-2">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#E85D2A]">
-                ParkMee Admin
+              <div className="text-xs font-semibold uppercase tracking-wider">
+                <ShinyText
+                  text="ParkMee Admin"
+                  color="#E85D2A"
+                  shineColor="#ffffff"
+                  speed={2.5}
+                  shineWidth={40}
+                />
               </div>
               <div className="mt-1 text-base font-bold">Bengaluru Ops</div>
             </div>
@@ -472,22 +481,24 @@ export default function AdminPage() {
                   Live totals synced across Driver bookings & Vendor payouts
                 </p>
               </div>
-              <div className="flex rounded-xl border border-subtle bg-surface p-1">
-                {(["daily", "weekly", "monthly"] as const).map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setRevRange(r)}
-                    className={`min-h-[34px] rounded-lg px-3 text-xs font-semibold capitalize cursor-pointer ${
-                      revRange === r
-                        ? "bg-[#E85D2A] text-white"
-                        : "text-secondary"
-                    }`}
-                  >
-                    {r}
-                  </button>
-                ))}
-              </div>
+              <RubberSegment
+                items={[
+                  { value: "daily", label: "Daily" },
+                  { value: "weekly", label: "Weekly" },
+                  { value: "monthly", label: "Monthly" },
+                ]}
+                value={revRange}
+                onChange={(val) =>
+                  setRevRange(val as "daily" | "weekly" | "monthly")
+                }
+                trackColor="var(--bg-elevated)"
+                thumbColor="#E85D2A"
+                textColor="var(--text-primary)"
+                activeTextColor="#ffffff"
+                size="md"
+                radius={10}
+                aria-label="Revenue range"
+              />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -778,41 +789,47 @@ export default function AdminPage() {
                 >
                   {detailVendor.payoutStatus}
                 </Badge>
-                <Button
+                <SpecularButton
+                  size="sm"
+                  radius={12}
+                  tint="#E85D2A"
+                  tintOpacity={0.9}
+                  textColor="#ffffff"
+                  lineColor="#ffffff"
+                  baseColor="#E85D2A"
+                  intensity={0.95}
+                  idleIntensity={0.35}
                   disabled={detailVendor.pending <= 0}
                   onClick={() =>
                     openPayModal(detailVendor.lot, detailVendor.pending)
                   }
+                  className="font-semibold"
                 >
                   Pay vendor (₹{detailVendor.pending.toLocaleString("en-IN")})
-                </Button>
+                </SpecularButton>
               </div>
             </div>
 
             {/* Date range selector */}
             <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5">
-                {(
-                  [
-                    { id: "week", label: "This week" },
-                    { id: "month", label: "This month" },
-                    { id: "custom", label: "Custom" },
-                  ] as const
-                ).map((r) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => setPayoutRange(r.id)}
-                    className={`min-h-[34px] rounded-xl px-3 text-xs font-semibold cursor-pointer ${
-                      payoutRange === r.id
-                        ? "bg-[#E85D2A] text-white"
-                        : "bg-elevated text-secondary"
-                    }`}
-                  >
-                    {r.label}
-                  </button>
-                ))}
-              </div>
+              <RubberSegment
+                items={[
+                  { value: "week", label: "This week" },
+                  { value: "month", label: "This month" },
+                  { value: "custom", label: "Custom" },
+                ]}
+                value={payoutRange}
+                onChange={(val) =>
+                  setPayoutRange(val as "week" | "month" | "custom")
+                }
+                trackColor="var(--bg-elevated)"
+                thumbColor="#E85D2A"
+                textColor="var(--text-primary)"
+                activeTextColor="#ffffff"
+                size="md"
+                radius={10}
+                aria-label="Payout date range"
+              />
               {payoutRange === "custom" && (
                 <div className="flex items-center gap-2 text-xs">
                   <input
@@ -897,19 +914,25 @@ export default function AdminPage() {
                     <ArrowUpDown className="h-3.5 w-3.5" />
                     Sort: {itemSort}
                   </Button>
-                  <Button
+                  <SpecularButton
                     size="sm"
-                    variant="secondary"
+                    radius={10}
+                    tint="var(--text-primary)"
+                    tintOpacity={0.05}
+                    textColor="var(--text-primary)"
+                    lineColor="#E85D2A"
+                    baseColor="var(--border-strong)"
                     onClick={() =>
                       exportCsv(
                         `payout-${detailVendor.lot.id}.csv`,
                         detailBookings
                       )
                     }
+                    className="font-semibold"
                   >
                     <Download className="h-3.5 w-3.5" />
                     CSV
-                  </Button>
+                  </SpecularButton>
                 </div>
               </div>
 
@@ -1025,24 +1048,26 @@ export default function AdminPage() {
               <h1 className="text-[22px] font-semibold tracking-tight">
                 All Bookings ({filteredBookings.length})
               </h1>
-              <div className="flex flex-wrap gap-1.5">
-                {(["all", "confirmed", "completed", "cancelled"] as const).map(
-                  (st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      onClick={() => setBookingFilter(st)}
-                      className={`min-h-[34px] rounded-full border px-3 text-xs font-medium capitalize cursor-pointer ${
-                        bookingFilter === st
-                          ? "border-[#E85D2A] bg-[#E85D2A] text-white"
-                          : "border-subtle bg-surface text-secondary"
-                      }`}
-                    >
-                      {st}
-                    </button>
-                  )
-                )}
-              </div>
+              <RubberSegment
+                items={[
+                  { value: "all", label: "All" },
+                  { value: "confirmed", label: "Confirmed" },
+                  { value: "completed", label: "Completed" },
+                  { value: "cancelled", label: "Cancelled" },
+                ]}
+                value={bookingFilter}
+                onChange={(val) =>
+                  setBookingFilter(val as "all" | BookingStatus)
+                }
+                trackColor="var(--bg-elevated)"
+                thumbColor="#E85D2A"
+                textColor="var(--text-primary)"
+                activeTextColor="#ffffff"
+                size="sm"
+                radius={10}
+                equalSlots={false}
+                aria-label="Filter all bookings"
+              />
             </div>
 
             <Card className="overflow-x-auto">
@@ -1104,15 +1129,22 @@ export default function AdminPage() {
                   Demand heatmap, retention, and area utilization
                 </p>
               </div>
-              <Button
-                variant="secondary"
+              <SpecularButton
+                size="sm"
+                radius={12}
+                tint="var(--text-primary)"
+                tintOpacity={0.05}
+                textColor="var(--text-primary)"
+                lineColor="#E85D2A"
+                baseColor="var(--border-strong)"
                 onClick={() =>
                   exportCsv("parkmee-admin-report.csv", bookings.slice(0, 25))
                 }
+                className="font-semibold"
               >
                 <Download className="h-4 w-4" />
                 Export CSV
-              </Button>
+              </SpecularButton>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
